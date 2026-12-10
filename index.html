@@ -122,14 +122,14 @@ nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-
   <div>
    <h2>Police narrative classification with an LLM assistant</h2>
    <p>Police field reports are written as free text, which makes them slow to sort and search. This project reads each narrative, predicts the circumstance of the contact, and lets an analyst ask questions about the records in plain English.</p>
-   <div class="chips"><span>BERT</span><span>TF-IDF</span><span>RAG</span><span>FAISS</span><span>Qwen2.5</span><span>Hugging Face</span><span>Google Colab</span><span>Streamlit</span></div>
+   <div class="chips"><span>BERT</span><span>TF-IDF</span><span>LLM</span><span>spaCy</span><span>Hugging Face</span><span>Google Colab</span><span>Streamlit</span></div>
   </div>
   <dl class="steps">
    <div><dt>Course</dt><dd>NLP and Large Language Models (MAAI 902), individual project</dd></div>
    <div><dt>Data</dt><dd>Real Boston Police field interrogation and observation (FIO) narratives</dd></div>
    <div><dt>Approach</dt><dd>Fine-tuned BERT on 4,616 narratives to classify circumstance (for example stopped or encountered)</dd></div>
    <div><dt>Results</dt><dd>Macro F1 up from 0.693 (TF-IDF baseline) to 0.736</dd></div>
-   <div><dt>Assistant</dt><dd>RAG assistant with hybrid BM25 and FAISS retrieval and a Qwen2.5 LLM, answering from official policy documents; personal data redacted with rules and spaCy NER</dd></div>
+   <div><dt>Assistant</dt><dd>LLM assistant that answers questions in plain English alongside the classifier; personal data redacted with rules and spaCy NER</dd></div>
    <div><dt>Delivery</dt><dd>Deployed on Streamlit Community Cloud, built in Google Colab</dd></div>
   </dl>
  </div>
@@ -186,7 +186,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 const S=[
  ['Modelling',['Python, PyTorch','Hugging Face Transformers','scikit-learn','Fine-tuning pretrained models']],
  ['Vision',['Vision Transformers (ViT)','Image classification','Attention maps','Leakage-free evaluation']],
- ['Language',['Text classification with BERT','RAG with BM25 and FAISS','spaCy NER redaction']],
+ ['Language',['Text classification with BERT','LLM assistants','spaCy NER redaction']],
  ['Shipping',['Streamlit apps','Google Colab','Git and GitHub']]
 ];
 document.getElementById('sk').innerHTML=S.map(s=>'<div><h3>'+s[0]+'</h3><ul>'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
