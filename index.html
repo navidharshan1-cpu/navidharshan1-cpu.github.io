@@ -37,7 +37,7 @@ nav b{font-stretch:112%;font-weight:800;margin-right:auto}
 nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
 nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px;outline:none}
 </style>
-<nav><div class="wrap"><b>Navi Dharshan B</b><a href="#oceanwatch">OceanWatch</a><a href="#narratives">Police narratives</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Navi Dharshan B</b><a href="#litter">Litter recognition</a><a href="#narratives">Police narratives</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .top{border-top:10px solid var(--ink);padding-bottom:0}
@@ -70,12 +70,12 @@ nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-
     <p class="sub">Applied AI · computer vision and NLP · Dubai</p>
    </div>
    <div class="intro">
-    <p>Master's student in Applied AI at the University of Wollongong in Dubai. I train, compare and deploy models end to end, from dataset to a working app. Open to AI, ML and data science roles and internships, and I can start right away.</p>
-    <div class="btns"><a class="btn p" href="#oceanwatch">View projects</a><a class="btn" href="https://github.com/navidharshan1-cpu">GitHub</a></div>
+    <p>Master's student in Applied AI at the University of Wollongong in Dubai. I train, evaluate and deploy models end to end, from dataset to a working app. Open to AI, ML and data science roles and internships, and I can start right away.</p>
+    <div class="btns"><a class="btn p" href="#litter">View projects</a><a class="btn" href="https://github.com/navidharshan1-cpu">GitHub</a></div>
    </div>
   </div>
   <div class="strip">
-   <div class="panel" aria-label="Underwater scene with predicted litter boxes"><svg id="sea" role="img"></svg><span class="cap mono">OceanWatch · detections</span></div>
+   <div class="panel" aria-label="Underwater scene with objects labelled by the classifier"><svg id="sea" role="img"></svg><span class="cap mono">ViT-B/16 · predicted classes</span></div>
    <div class="panel doc" aria-label="Field narratives with predicted circumstance labels">
     <div class="ln"><span>Officer observed subject near parked vehicle, spoke briefly…</span><b class="tag" style="background:var(--sea)">encountered</b></div>
     <div class="ln"><span>Vehicle pulled over for equipment violation, occupants identified…</span><b class="tag blink" style="background:var(--red)">stopped</b></div>
@@ -100,18 +100,19 @@ nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-
 @media(max-width:820px){.pj{grid-template-columns:1fr}}
 @media(max-width:460px){.steps div{grid-template-columns:1fr;gap:2px}}
 </style>
-<section class="band" id="oceanwatch">
+<section class="band" id="litter">
  <div class="wrap pj">
   <div>
-   <h2>OceanWatch: finding litter on the seabed</h2>
-   <p>Marine debris is hard to spot in murky, low-contrast underwater footage. OceanWatch compares two modern object detectors on that problem to see which one a monitoring team should actually use.</p>
-   <div class="chips"><span>YOLO</span><span>RT-DETR</span><span>PyTorch</span><span>TrashCan 1.0</span><span>Streamlit</span><span>GitHub</span></div>
+   <h2>Underwater litter recognition with a Vision Transformer</h2>
+   <p>Marine debris is hard to tell apart from sea life in murky, low-contrast footage from deep-sea robots. This project fine-tunes a Vision Transformer to label each object as trash, marine life or robot part, and shows where the model looked.</p>
+   <div class="chips"><span>ViT-B/16</span><span>PyTorch</span><span>TrashCan 1.0</span><span>Streamlit</span><span>GitHub</span></div>
   </div>
   <dl class="steps">
    <div><dt>Course</dt><dd>Deep Learning for Visual Data (MAAI 901), individual project</dd></div>
-   <div><dt>Data</dt><dd>TrashCan 1.0, an annotated dataset of underwater images of litter and marine life</dd></div>
-   <div><dt>Approach</dt><dd>Trained a CNN-based detector (YOLO) and a transformer-based detector (RT-DETR) on the same data and compared their detection quality and speed</dd></div>
-   <div><dt>Delivery</dt><dd>Streamlit app: upload an underwater image and see the predicted boxes. Code on GitHub</dd></div>
+   <div><dt>Data</dt><dd>TrashCan 1.0, objects from deep-sea robot footage, split by video so test objects come from unseen videos (no leakage)</dd></div>
+   <div><dt>Approach</dt><dd>Fine-tuned a pretrained ViT-B/16 in PyTorch to classify objects as trash, marine life or robot parts</dd></div>
+   <div><dt>Results</dt><dd>85.6% accuracy and 0.855 macro F1 on 1,975 test objects</dd></div>
+   <div><dt>Delivery</dt><dd>Streamlit app: upload an image to see the predicted class, class probabilities and an attention map. Code on GitHub</dd></div>
   </dl>
  </div>
 </section>
@@ -121,13 +122,14 @@ nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-
   <div>
    <h2>Police narrative classification with an LLM assistant</h2>
    <p>Police field reports are written as free text, which makes them slow to sort and search. This project reads each narrative, predicts the circumstance of the contact, and lets an analyst ask questions about the records in plain English.</p>
-   <div class="chips"><span>BERT</span><span>TF-IDF</span><span>RAG</span><span>Hugging Face</span><span>Google Colab</span><span>Streamlit</span></div>
+   <div class="chips"><span>BERT</span><span>TF-IDF</span><span>RAG</span><span>FAISS</span><span>Qwen2.5</span><span>Hugging Face</span><span>Google Colab</span><span>Streamlit</span></div>
   </div>
   <dl class="steps">
    <div><dt>Course</dt><dd>NLP and Large Language Models (MAAI 902), individual project</dd></div>
    <div><dt>Data</dt><dd>Real Boston Police field interrogation and observation (FIO) narratives</dd></div>
-   <div><dt>Approach</dt><dd>Fine-tuned BERT to classify circumstance (for example stopped or encountered) and measured it against a TF-IDF baseline</dd></div>
-   <div><dt>Assistant</dt><dd>Retrieval-augmented LLM that answers questions grounded in the narratives</dd></div>
+   <div><dt>Approach</dt><dd>Fine-tuned BERT on 4,616 narratives to classify circumstance (for example stopped or encountered)</dd></div>
+   <div><dt>Results</dt><dd>Macro F1 up from 0.693 (TF-IDF baseline) to 0.736</dd></div>
+   <div><dt>Assistant</dt><dd>RAG assistant with hybrid BM25 and FAISS retrieval and a Qwen2.5 LLM, answering from official policy documents; personal data redacted with rules and spaCy NER</dd></div>
    <div><dt>Delivery</dt><dd>Deployed on Streamlit Community Cloud, built in Google Colab</dd></div>
   </dl>
  </div>
@@ -183,8 +185,8 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 {
 const S=[
  ['Modelling',['Python, PyTorch','Hugging Face Transformers','scikit-learn','Fine-tuning pretrained models']],
- ['Vision',['Object detection','YOLO','RT-DETR','Model comparison']],
- ['Language',['Text classification with BERT','TF-IDF baselines','RAG with LLMs']],
+ ['Vision',['Vision Transformers (ViT)','Image classification','Attention maps','Leakage-free evaluation']],
+ ['Language',['Text classification with BERT','RAG with BM25 and FAISS','spaCy NER redaction']],
  ['Shipping',['Streamlit apps','Google Colab','Git and GitHub']]
 ];
 document.getElementById('sk').innerHTML=S.map(s=>'<div><h3>'+s[0]+'</h3><ul>'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
@@ -208,7 +210,7 @@ const draw=()=>{
  o+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="24" rx="5" fill="#e9eef7" transform="rotate(-14 '+(bx+bw/2)+' '+(by+12)+')"/><rect x="'+(bx+bw*.75)+'" y="'+(by-6)+'" width="'+bw*.2+'" height="10" rx="2" fill="#c7d3e8" transform="rotate(-14 '+(bx+bw/2)+' '+(by+12)+')"/>';
  const cx=W*.5,cy=gy-6;
  o+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+W*.055+'" ry="12" fill="#b8c6dc"/><ellipse cx="'+cx+'" cy="'+(cy-4)+'" rx="'+W*.045+'" ry="6" fill="#d7e1f0"/>';
- const B=[{x:bx-10,y:by-22,w:bw+20,h:58,l:'trash: bottle'},{x:cx-W*.065,y:cy-24,w:W*.13,h:42,l:'trash: can'},{x:fx-8,y:fy-20,w:90,h:40,l:'animal: fish',c:'#ffd27a'}];
+ const B=[{x:bx-10,y:by-22,w:bw+20,h:58,l:'trash 0.94'},{x:cx-W*.065,y:cy-24,w:W*.13,h:42,l:'trash 0.88'},{x:fx-8,y:fy-20,w:90,h:40,l:'marine life 0.97',c:'#ffd27a'}];
  B.forEach((b,i)=>{const c=b.c||'#e4002b',lw=b.l.length*8+12,ty=b.y-20<2?b.y+b.h:b.y-20;o+='<g class="blink" style="animation-delay:'+(i*.5)+'s"><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" fill="none" stroke="'+c+'" stroke-width="2.5"/><rect x="'+b.x+'" y="'+ty+'" width="'+lw+'" height="20" fill="'+c+'"/><text x="'+(b.x+6)+'" y="'+(ty+14)+'" font-family="IBM Plex Mono,monospace" font-size="13" fill="'+(b.c?'#111':'#fff')+'">'+b.l+'</text></g>'});
  s.innerHTML=o;
 };
